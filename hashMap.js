@@ -1,0 +1,24 @@
+class HashMap {
+    constructor(initialCapacity = 16, loadFactor = 0.75) {
+        this.capacity = initialCapacity;
+        this.loadFactor = loadFactor;
+        this.size = 0;
+        this.buckets = Array(this.capacity).fill(null).map(() => []);
+    }
+
+    hash(key) {
+        if (typeof key !== 'string') {
+            throw new Error("HashMap only supports string keys.");
+        }
+
+        let hashCode = 0;
+        const primeNumber = 31;
+
+        for (let i = 0; i < key.length; i++) {
+            hashCode = (hashCode * primeNumber + key.charCodeAt(i)) % this.capacity;
+        }
+
+        return hashCode;
+
+    }
+}

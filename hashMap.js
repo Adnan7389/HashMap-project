@@ -82,6 +82,23 @@ class HashMap {
         return false;
     }
 
-    
+    length() {
+        return this.size;
+    }
+
+    clear() {
+        this.buckets = Array(this.capacity).fill(null).map(() => []);
+        this.size = 0;
+    }
+
+    Keys() {
+        const keys = [];
+        for (let bucket of this.buckets) {
+            for (let [k, v] of bucket) {
+                keys.push(k);
+            }
+        }
+        return keys;
+    }
 
 }

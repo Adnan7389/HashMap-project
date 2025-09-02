@@ -23,7 +23,7 @@ class HashMap {
     }
 
     set(key, value) {
-        if(key === null || key !== 'string') {
+        if(typeof key !== 'string') {
             throw new Error("HashMap only supports string keys.");
         }
          
@@ -136,3 +136,5 @@ class HashMap {
         }
     }
 }
+
+export { HashMap}

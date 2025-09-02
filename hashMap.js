@@ -101,4 +101,38 @@ class HashMap {
         return keys;
     }
 
+    values() {
+        const allValues = [];
+        for (let bucket of this.buckets) {
+            for (let [k, v] of bucket) {
+                allValues.push(v);
+            }
+        }
+        return allValues;
+    }
+
+    entries() {
+        const allEntries = [];
+
+        for (let bucket of this.buckets) {
+            for (let [k, v] of bucket){
+                allEntries.push([k, v]);
+            }
+        }
+
+        return allEntries;
+    }
+
+    resize() {
+        const oldBuckets = this.buckets;
+        this.capacity *= 2;
+        this.buckets = Array(this.capacity).fill(null).map(() => []);
+        this.size = 0;
+
+        for (let bucket of oldBuckets) {
+            for (let [k, v] of bucket) {
+                this.set(k, v);
+            }
+        }
+    }
 }
